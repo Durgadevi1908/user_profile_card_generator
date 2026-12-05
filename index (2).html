@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create a simple personal profile card." />
+  <title>User Profile Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <span class="eyebrow">PROFILE BUILDER</span>
+      <h1>Create your profile card</h1>
+      <p>Enter your details and turn them into a shareable-looking profile card.</p>
+    </header>
+
+    <section class="workspace">
+      <form id="profileForm" class="panel">
+        <h2>Your details</h2>
+
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" maxlength="60"
+               placeholder="e.g. Alex Johnson" required />
+
+        <label for="bio">Short bio</label>
+        <textarea id="bio" name="bio" rows="4" maxlength="300"
+                  placeholder="Tell people a little about yourself..." required></textarea>
+
+        <label for="imageUrl">Profile image URL</label>
+        <input id="imageUrl" name="imageUrl" type="url"
+               placeholder="https://example.com/photo.jpg" required />
+
+        <button id="submitButton" type="submit">Generate profile card</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="preview-area" aria-label="Profile card preview">
+        <div class="preview-heading">
+          <h2>Your profile</h2>
+          <span class="live-dot"></span><span class="preview-label">API result</span>
+        </div>
+        <article id="profileCard" class="profile-card empty-card">
+          <div class="avatar-placeholder" id="placeholder">✦</div>
+          <img id="profileImage" class="profile-image" alt="Profile" hidden />
+          <h3 id="cardName">Your name</h3>
+          <p id="cardBio">Your short bio will appear here after you submit the form.</p>
+          <span class="card-tag">PERSONAL PROFILE</span>
+        </article>
+        <p class="hint">Submit the form to send a POST request to <code>/api/profile</code>.</p>
+      </section>
+    </section>
+
+    <footer>Built with HTML, CSS, JavaScript and Node.js + Express</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
